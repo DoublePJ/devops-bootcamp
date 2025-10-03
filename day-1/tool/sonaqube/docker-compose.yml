@@ -4,7 +4,7 @@ services:
     hostname: sonarqube
     container_name: sonarqube
     ports:
-      - 9001:9000
+      - 80:9000
     depends_on:
       - sonarqube-db
     environment:

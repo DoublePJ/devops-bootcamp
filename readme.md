@@ -178,7 +178,7 @@ docker-compose up -d
 📊 SonarQube (Code Quality – Docker Compose)
 ```
 cd day-1/tool/sonaqube
-
+docker network create sonarqube
 docker-compose up -d
 ```
 
