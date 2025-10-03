@@ -1,0 +1,49 @@
+
+
+
+resource "google_compute_address" "private_ip" {
+  name = "${var.name_server}-private-ip"
+  region = var.region
+  subnetwork = var.subnet
+  address = var.ip_address
+  address_type = "INTERNAL"
+}
+
+resource "google_compute_firewall" "ssh-allow" {
+  name    = "${var.name_server}-firewall"
+  network = var.vpc
+
+  allow {
+    protocol = "tcp"
+    ports    = ["22" , "80" , "9000"]
+  }
+
+  source_ranges = ["0.0.0.0/0"]
+  target_tags   = ["${var.name_server}-firewall"]
+}
+
+resource "google_compute_instance" "vm_public_ip" {
+  name          = var.name_server
+  machine_type  = var.machine_type
+  zone          = "${var.region}-a"
+
+  boot_disk {
+    initialize_params {
+      image = var.image
+      size = 20
+    }
+  }
+
+  network_interface {
+    network = var.vpc
+    subnetwork = var.subnet
+    network_ip = google_compute_address.private_ip.address
+  }
+
+  tags = ["${var.name_server}-firewall"]
+
+  metadata = {
+    sshKeys = "ubuntu:${file(var.file_account)}"
+  }
+
+}
