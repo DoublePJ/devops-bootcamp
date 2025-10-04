@@ -154,6 +154,22 @@ sudo apt-get update
 sudo apt-get install trivy
 
 ```
+
+Gileb
+```
+sudo apt update
+sudo apt install ca-certificates curl openssh-server postfix tzdata perl
+curl https://packages.gitlab.com/install/repositories/gitlab/gitlab-ee/script.deb.sh | sudo bash
+
+apt-get install gitlab-ee
+
+sudo nano /etc/gitlab/gitlab.rb
+
+external_url = "http://gitlab.domain.com"
+
+sudo gitlab-ctl reconfigure
+
+```
 🚀 ArgoCD (GitOps Deployment)
 ```
 kubectl create namespace argocd
