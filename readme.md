@@ -131,6 +131,9 @@ sudo apt install -y fontconfig openjdk-17-jre
 sudo systemctl enable jenkins
 sudo systemctl start jenkins
 
+sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
+sudo iptables -t nat -A OUTPUT -p tcp --sport 8080 -j ACCEPT
+
 # Plugin & Tools เสริม
 
 # install docker
