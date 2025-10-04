@@ -190,7 +190,11 @@ kubectl create namespace application
 ```
 cd day-1/tool/authentik
 
-docker-compose up -d
+echo "PG_PASS=$(openssl rand -base64 36 | tr -d '\n')" >> .env
+echo "AUTHENTIK_SECRET_KEY=$(openssl rand -base64 60 | tr -d '\n')" >> .env
+echo "AUTHENTIK_ERROR_REPORTING__ENABLED=true" >> .env
+
+docker compose up -d
 ```
 
 
@@ -198,7 +202,7 @@ docker-compose up -d
 ```
 cd day-1/tool/sonaqube
 docker network create sonarqube
-docker-compose up -d
+docker compose up -d
 ```
 
 ### 4. Observability เบื้องต้น
