@@ -234,6 +234,22 @@ vault status
 
 export VAULT_TOKEN=$(kubectl get secrets vault-unseal-keys -o jsonpath={.data.vault-root} | base64 --decode)
 
+##
+สำหรับ microk8s
+
+microk8s kubectl port-forward vault-0 8200:8200 &
+
+export VAULT_ADDR=https://0.0.0.0:8200
+
+microk8s kubectl get secret vault-tls -o jsonpath="{.data.ca\.crt}" | base64 --decode > $PWD/vault-ca.crt
+
+export VAULT_CACERT=$PWD/vault-ca.crt
+
+export VAULT_TOKEN=$(microk8s kubectl get secrets vault-unseal-keys -o jsonpath={.data.vault-root} | base64 --decode)
+
+echo $VAULT_TOKEN
+
+
 ```
 
 Deploy Webhook Vault
