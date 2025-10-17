@@ -18,7 +18,7 @@ resource "google_compute_firewall" "vpc_internal" {
 
   allow {
     protocol = "tcp"
-    ports = ["80" , "443" , "3306" , "5432"]
+    ports = ["80" , "443" , "3306" , "5432" , "8002", "8001"]
   }
 
   source_ranges = [

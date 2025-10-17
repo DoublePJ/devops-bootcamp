@@ -15,6 +15,7 @@ import (
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	semconv "go.opentelemetry.io/otel/semconv/v1.4.0"
+	"os"
 )
 
 func InitTracer(serviceName string) func(context.Context) error {
@@ -22,7 +23,7 @@ func InitTracer(serviceName string) func(context.Context) error {
 
 	// Exporter ไปที่ Tempo
 	exporter, err := otlptracehttp.New(ctx,
-		otlptracehttp.WithEndpoint("192.168.1.164:4318"), // Tempo OTLP endpoint
+		otlptracehttp.WithEndpoint(os.Getenv("URL_MONITOR")),
 		otlptracehttp.WithInsecure(),
 	)
 	if err != nil {
@@ -53,10 +54,10 @@ func main() {
 	http.Handle("/start", otelhttp.NewHandler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ctx, span := tracer.Start(r.Context(), "api-service-start")
 		defer span.End()
-
+		 log.Println("get env : ", os.Getenv("URL_MONITOR"))
 		// ใช้ otelhttp transport → inject header อัตโนมัติ
 		client := http.Client{Transport: otelhttp.NewTransport(http.DefaultTransport)}
-		req, _ := http.NewRequestWithContext(ctx, "GET", "http://192.168.1.164:8081/step2", nil)
+		req, _ := http.NewRequestWithContext(ctx, "GET", os.Getenv("URL_REPORT_SERVICE") , nil)
 
 		resp, err := client.Do(req)
 		if err != nil {

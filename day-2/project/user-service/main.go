@@ -40,13 +40,13 @@ func InitTracer(serviceName string) func(context.Context) error {
 }
 
 func main() {
-	shutdown := InitTracer("service3")
+	shutdown := InitTracer("user-service")
 	defer shutdown(context.Background())
 
 	// ตั้ง global propagator
 	otel.SetTextMapPropagator(propagation.TraceContext{})
 
-	tracer := otel.Tracer("service3")
+	tracer := otel.Tracer("user-service")
 
 	// ใช้ otelhttp.NewHandler ครอบ handler → auto extract context
 	mux := http.NewServeMux()
@@ -54,7 +54,7 @@ func main() {
 		// extract context จาก request → span จะอยู่ใต้ trace id เดิม
 		ctx := otel.GetTextMapPropagator().Extract(r.Context(), propagation.HeaderCarrier(r.Header))
 
-		_, span := tracer.Start(ctx, "service3-final")
+		_, span := tracer.Start(ctx, "user-service-final")
 		defer span.End()
 
 		fmt.Fprintf(w, "Service3 Completed ✅")

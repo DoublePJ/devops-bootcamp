@@ -17,11 +17,6 @@ resource "google_compute_router" "route_internal" {
       description = "internal-subnet-a"
     }
 
-    # VPC IP ranges Of Dev
-    advertised_ip_ranges {
-      range = "10.1.1.0/24"
-      description = "dev-subnet-a"
-    }
 
     # VPC IP ranges Of Prod
     advertised_ip_ranges {
@@ -62,12 +57,6 @@ resource "google_compute_router" "route_prod" {
     advertised_ip_ranges {
       range = "10.0.1.0/24"
       description = "internal-subnet-a"
-    }
-
-    # VPC IP ranges Of Dev
-    advertised_ip_ranges {
-      range = "10.1.1.0/24"
-      description = "dev-subnet-a"
     }
 
     # VPC IP ranges Of Prod

@@ -1,5 +1,5 @@
 variable "project_name" {
-  default = "platform-standalone-440506"
+  default = ""
 }
 
 variable "region" {

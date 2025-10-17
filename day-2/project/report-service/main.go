@@ -22,7 +22,7 @@ func InitTracer(serviceName string) func(context.Context) error {
 
 	// Exporter ไปที่ Tempo
 	exporter, err := otlptracehttp.New(ctx,
-		otlptracehttp.WithEndpoint("192.168.1.164:4318"), // Tempo OTLP endpoint
+		otlptracehttp.WithEndpoint(os.Getenv("URL_MONITOR")),
 		otlptracehttp.WithInsecure(),
 	)
 	if err != nil {
@@ -42,24 +42,24 @@ func InitTracer(serviceName string) func(context.Context) error {
 }
 
 func main() {
-	shutdown := InitTracer("service2")
+	shutdown := InitTracer("report-service")
 	defer shutdown(context.Background())
 
 	// ตั้ง global propagator
 	otel.SetTextMapPropagator(propagation.TraceContext{})
 
-	tracer := otel.Tracer("service2")
+	tracer := otel.Tracer("report-service")
 
 	mux := http.NewServeMux()
 	mux.Handle("/step2", otelhttp.NewHandler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// extract context จาก request
 		ctx := otel.GetTextMapPropagator().Extract(r.Context(), propagation.HeaderCarrier(r.Header))
 
-		ctx, span := tracer.Start(ctx, "service2-step")
+		ctx, span := tracer.Start(ctx, "report-service-step")
 		defer span.End()
 
 		// ส่งต่อไป service3 พร้อม inject trace context
-		req, _ := http.NewRequestWithContext(ctx, "GET", "http://192.168.1.164:8083/step3", nil)
+		req, _ := http.NewRequestWithContext(ctx, "GET", os.Getenv("URL_USER_SERVICE"), nil)
 		client := http.Client{Transport: otelhttp.NewTransport(http.DefaultTransport)}
 		resp, err := client.Do(req)
 		if err != nil {

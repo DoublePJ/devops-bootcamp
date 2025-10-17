@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        PROJECT_NAME = "dashboard-service"
+        PROJECT_NAME = "api-service"
         
         TAG = getBranchName()
         PATH_WORK = ""
@@ -15,15 +15,14 @@ pipeline {
             }
             steps {
                 withCredentials([string(credentialsId : 'SONAR_TOKEN', variable: 'SONAR_TOKEN')]){
-                    sh '''
-                        docker run --rm \
-                            -e SONAR_HOST_URL=$SONAR_HOST \
-                            -v "${env.WORKSPACE}:/usr/src" \
-                        sonarsource/sonar-scanner-cli \
-                        -Dsonar.projectKey=$PROJECT_NAME \
-                        -Dsonar.login=$SONAR_TOKEN \ 
-                        -Dsonar.scm.exclusions.disabled=true
-                    '''
+                    sh """
+                        echo "Running SonarQube analysis..."
+                        mvn sonar:sonar \
+                          -Dsonar.host.url=${SONAR_HOST} \
+                          -Dsonar.projectKey=${PROJECT_NAME} \
+                          -Dsonar.branch.target=${TAG} \
+                          -Dsonar.login=${SONAR_TOKEN}
+                    """
                 }
             }
         }
@@ -106,14 +105,14 @@ pipeline {
                 withCredentials([string(credentialsId: 'GITLAB_TOKEN', variable: "GITLAB_TOKEN")]){
                     sh """
                         rm -rf helm-application
-                        git clone https://:${GITLAB_TOKEN}@git.wesyncstory.com/application/helm-application.git
+                        git clone http://:${GITLAB_TOKEN}@git.svc.classroom-demo.site/platform/helm-application.git
                         cd helm-application && chmod +x ./jenkins.sh && ./jenkins.sh '$WORKSPACE/helm-application' $PROJECT_NAME $TAG 
                     """
                 }
 
-                
             }
         }
+
     }
 }
 

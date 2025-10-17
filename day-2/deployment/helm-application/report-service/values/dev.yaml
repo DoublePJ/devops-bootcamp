@@ -19,14 +19,14 @@ env:
   envFromSecret: env-secrets
   envFromSecretUse: false
   env_config:
-    - name: Value1
-      value: Value1
+    - name: URL_MONITOR
+      value: 192.168.1.10
     - name: Value2
       value: Value2
 
 ingresPrivate: true
 ingresPrivateConfig:
-  DomainName: webapp-api.dev.domain.com
+  DomainName: report-service.dev.domain.com
 
 
 
