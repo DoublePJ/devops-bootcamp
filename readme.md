@@ -152,7 +152,7 @@ sudo apt-get install trivy
 
 ```
 
-Gileb
+Gilab
 ```
 sudo apt update
 sudo apt install ca-certificates curl openssh-server postfix tzdata perl
@@ -166,6 +166,16 @@ external_url = "http://gitlab.domain.com"
 
 sudo gitlab-ctl reconfigure
 
+```
+
+craete sonarqube and config vm
+```
+docker network create sonarqube
+sudo nano /etc/sysctl.conf
+คุณ
+16:39
+vm.max_map_count=262144
+sudo sysctl -p
 ```
 🚀 ArgoCD (GitOps Deployment)
 ```
