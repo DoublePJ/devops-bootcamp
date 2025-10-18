@@ -20,7 +20,7 @@ func InitTracer(serviceName string) func(context.Context) error {
 
 	// Exporter ไปที่ Tempo
 	exporter, err := otlptracehttp.New(ctx,
-		otlptracehttp.WithEndpoint("192.168.1.164:4318"),
+		otlptracehttp.WithEndpoint(os.Getenv("URL_MONITOR")),
 		otlptracehttp.WithInsecure(),
 	)
 	if err != nil {
