@@ -168,15 +168,8 @@ sudo gitlab-ctl reconfigure
 
 ```
 
-craete sonarqube and config vm
-```
-docker network create sonarqube
-sudo nano /etc/sysctl.conf
-คุณ
-16:39
-vm.max_map_count=262144
-sudo sysctl -p
-```
+
+
 🚀 ArgoCD (GitOps Deployment)
 ```
 kubectl create namespace argocd
@@ -209,7 +202,17 @@ docker compose up -d
 ```
 cd day-1/tool/sonaqube
 docker network create sonarqube
+sudo nano /etc/sysctl.conf
+vm.max_map_count=262144
+sudo sysctl -p
 docker compose up -d
+```
+
+downloads
+```
+curl https://gitlab.com/wenwen6046/devops-bootcamp/-/raw/main/day-1/tool/sonaqube/docker-compose.yml -o docker-compose.yml
+curl https://gitlab.com/wenwen6046/devops-bootcamp/-/raw/main/day-1/tool/observability/docker-compose.yml -o docker-compose.yml
+curl https://gitlab.com/wenwen6046/devops-bootcamp/-/raw/main/day-1/tool/observability/tempo.yaml -o tempo.yaml
 ```
 
 ### 4. Observability เบื้องต้น
