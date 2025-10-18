@@ -15,11 +15,11 @@ variable "subnet" {
 }
 
 variable "name_server" {
-  default = "argocd"
+  default = "sonarqube"
 }
 
 variable "machine_type" {
-  default = "e2-medium"
+  default = "e2-standard-2"
 }
 
 variable "image" {
@@ -31,5 +31,5 @@ variable "file_account" {
 }
 
 variable "ip_address" {
-  default = "10.0.1.20"
+  default = "10.0.1.21"
 }

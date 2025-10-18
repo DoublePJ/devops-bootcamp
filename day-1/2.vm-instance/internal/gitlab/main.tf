@@ -1,6 +1,4 @@
 
-
-
 resource "google_compute_address" "private_ip" {
   name = "${var.name_server}-private-ip"
   region = var.region
@@ -26,6 +24,8 @@ resource "google_compute_instance" "vm_public_ip" {
   name          = var.name_server
   machine_type  = var.machine_type
   zone          = "${var.region}-a"
+  
+  allow_stopping_for_update = true
 
   boot_disk {
     initialize_params {
@@ -48,24 +48,6 @@ resource "google_compute_instance" "vm_public_ip" {
   metadata_startup_script = <<-EOF
     #!/bin/bash
     # Update package list
-
-     wget -O /usr/share/keyrings/jenkins-keyring.asc \
-       https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
-     echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc]" \
-       https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
-       /etc/apt/sources.list.d/jenkins.list > /dev/null
-    
-    apt-get update
-    apt-get install -y jenkins maven
-
-    apt update
-    apt install -y fontconfig openjdk-17-jre 
-
-    systemctl enable jenkins
-    systemctl start jenkins
-
-    iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
-    iptables -t nat -A OUTPUT -p tcp --dport 80 -j REDIRECT --to-port 8080
     
   EOF
 

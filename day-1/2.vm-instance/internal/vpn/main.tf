@@ -5,6 +5,14 @@ resource "google_compute_address" "public_ip" {
   address_type = "EXTERNAL"
 }
 
+resource "google_compute_address" "private_ip" {
+  name = "${var.name_server}-private-ip"
+  region = var.region
+  subnetwork = var.subnet
+  address = var.ip_address
+  address_type = "INTERNAL"
+}
+
 resource "google_compute_firewall" "ssh-allow" {
   name    = "${var.name_server}-firewall"
   network = var.vpc
@@ -31,13 +39,7 @@ resource "google_compute_firewall" "port-allow" {
   target_tags   = ["${var.name_server}-port-firewall"]
 }
 
-resource "google_compute_address" "private_ip" {
-  name = "${var.name_server}-private-ip"
-  region = var.region
-  subnetwork = var.subnet
-  address = var.ip_address
-  address_type = "INTERNAL"
-}
+
 
 resource "google_compute_instance" "vm_public_ip" {
   name          = var.name_server

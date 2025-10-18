@@ -26,7 +26,7 @@ resource "google_compute_instance" "vm_public_ip" {
   name          = var.name_server
   machine_type  = var.machine_type
   zone          = "${var.region}-a"
-
+  allow_stopping_for_update = true
   boot_disk {
     initialize_params {
       image = var.image
