@@ -229,6 +229,7 @@ downloads
 curl https://gitlab.com/wenwen6046/devops-bootcamp/-/raw/main/day-1/tool/sonaqube/docker-compose.yml -o docker-compose.yml
 curl https://gitlab.com/wenwen6046/devops-bootcamp/-/raw/main/day-1/tool/observability/docker-compose.yml -o docker-compose.yml
 curl https://gitlab.com/wenwen6046/devops-bootcamp/-/raw/main/day-1/tool/observability/tempo.yaml -o tempo.yaml
+curl https://gitlab.com/wenwen6046/devops-bootcamp/-/raw/main/day-1/tool/authentik/docker-compose.yml -o docker-compose.yml
 ```
 
 ### 4. Observability เบื้องต้น
