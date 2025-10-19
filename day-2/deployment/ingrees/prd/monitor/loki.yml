@@ -13,7 +13,7 @@ metadata:
     # nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
 spec:
   rules:
-  - host: loki.prd.erp.thelivingos.dev
+  - host: loki.prd.domain.com
     http:
       paths:
       - path: /
