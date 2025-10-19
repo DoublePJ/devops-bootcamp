@@ -1,19 +1,19 @@
 config:
-  name: webapp-api-service
+  name: user-service
   namespace: application
   replicas: 2
-  vaultpath: webapp/webapp-api-service
+  vaultpath: application/user-service
   vault: true
   
 image:
-  repository: registry.domain.com
-  tag: dev
+  repository: asia-southeast1-docker.pkg.dev/platform-standalone-440506/application/user-service
+  tag: develop-529b368b
 
 imagePullSecrets: 
   name: gitlab-registry
 service:
   type: NodePort
-  port: 5000
+  port: 8083
 env:
   env: staging
   envFromSecret: env-secrets
@@ -26,7 +26,7 @@ env:
 
 ingresPrivate: true
 ingresPrivateConfig:
-  DomainName: webapp-api.dev.domain.com
+  DomainName: user-service.internal.classroom-demo.site
 
 
 
